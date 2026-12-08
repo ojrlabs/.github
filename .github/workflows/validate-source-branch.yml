@@ -1,0 +1,24 @@
+name: validate-source-branch
+
+on:
+  pull_request:
+    branches:
+      - master
+
+jobs:
+  validate-source-branch:
+    name: validate-source-branch
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Validar origem do PR
+        run: |
+          echo "Branch origem: ${{ github.head_ref }}"
+          echo "Branch destino: ${{ github.base_ref }}"
+
+          if [ "${{ github.head_ref }}" != "staging" ]; then
+            echo "A master só pode receber PR vindo da staging."
+            exit 1
+          fi
+
+          echo "Origem válida."
